@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Past Simple Trainer – Grade 7</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --primary: #4a90e2;
+      --primary-dark: #336bb0;
+      --bg: #f5f7fb;
+      --card-bg: #ffffff;
+      --accent: #ffb74d;
+      --danger: #e53935;
+      --success: #43a047;
+      --text-main: #222;
+      --text-muted: #666;
+      --border-radius: 14px;
+      --shadow: 0 4px 16px rgba(0,0,0,0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #e3f2fd, #fce4ec);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-main);
+    }
+
+    .app {
+      background: var(--card-bg);
+      width: 100%;
+      max-width: 900px;
+      min-height: 540px;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 16px 18px 22px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 20%, #fff, #4a90e2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 18px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .user-info {
+      text-align: right;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .user-info span {
+      display: block;
+    }
+
+    .progress-bar-wrapper {
+      margin-bottom: 10px;
+    }
+
+    .top-progress-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .top-progress-bar {
+      position: relative;
+      width: 100%;
+      height: 8px;
+      background: #e0e7ff;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .top-progress-fill {
+      position: absolute;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #4a90e2, #ffb74d);
+      transition: width 0.3s ease;
+    }
+
+    main {
+      flex: 1;
+      border-radius: var(--border-radius);
+      border: 1px solid #e1e4f0;
+      padding: 14px 16px;
+      overflow-y: auto;
+      position: relative;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+
+    h1, h2, h3 {
+      margin: 6px 0 10px;
+    }
+
+    h1 {
+      font-size: 22px;
+    }
+
+    h2 {
+      font-size: 18px;
+    }
+
+    p {
+      margin: 5px 0;
+      line-height: 1.4;
+    }
+
+    .card {
+      background: #f8f9ff;
+      border-radius: var(--border-radius);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      border: 1px solid #e0e4ff;
+    }
+
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 10px 0 16px;
+    }
+
+    label {
+      font-size: 13px;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    input[type="text"], select, textarea {
+      width: 100%;
+      padding: 7px 9px;
+      border-radius: 8px;
+      border: 1px solid #cfd4e7;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input[type="text"]:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(74,144,226,0.15);
+    }
+
+    .field-half {
+      flex: 1;
+      min-width: min(240px, 100%);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(74,144,226,0.35);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(74,144,226,0.45);
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid #c5cae9;
+    }
+
+    .btn-secondary:hover {
+      background: #f1f3ff;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px dashed #c5cae9;
+    }
+
+    .btn-ghost:hover {
+      background: #f5f6ff;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: default;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #e3f2fd;
+      font-size: 11px;
+      color: #1565c0;
+    }
+
+    .tasks-progress {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+
+    .tasks-dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid #c5cae9;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: #9fa8da;
+    }
+
+    .dot.active {
+      border-color: var(--accent);
+      background: #fff3e0;
+      color: #ef6c00;
+    }
+
+    .dot.done {
+      border-color: var(--success);
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+
+    .hint {
+      font-size: 13px;
+      background: #fffde7;
+      border-radius: 10px;
+      padding: 8px 10px;
+      border: 1px dashed #ffecb3;
+      margin-top: 8px;
+      display: none;
+    }
+
+    .hint.visible {
+      display: block;
+    }
+
+    .feedback {
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .feedback.ok {
+      color: var(--success);
+    }
+
+    .feedback.bad {
+      color: var(--danger);
+    }
+
+    .question-block {
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed #e0e0e0;
+    }
+
+    .question-title {
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .small {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .result-score {
+      font-size: 24px;
+      font-weight: 700;
+      margin: 6px 0;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+
+    .badge-success {
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+
+    .badge-warning {
+      background: #fff8e1;
+      color: #ef6c00;
+    }
+
+    .badge-danger {
+      background: #ffebee;
+      color: #c62828;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .result-card {
+      background: #f8f9ff;
+      border-radius: 12px;
+      padding: 8px 10px;
+      border: 1px solid #e0e4ff;
+      font-size: 13px;
+    }
+
+    .result-card strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      background: #e3f2fd;
+      color: #1565c0;
+      margin-top: 2px;
+    }
+
+    @media (max-width: 640px) {
+      .app {
+        border-radius: 0;
+        box-shadow: none;
+        height: 100vh;
+        max-width: 100%;
+      }
+      main {
+        min-height: 0;
+      }
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .user-info {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <div class="logo-circle">Ps</div>
+      <div>
+        <div class="brand-title">Past Simple Trainer</div>
+        <div class="brand-sub">Grade 7 · English · Interactive practice</div>
+      </div>
+    </div>
+    <div class="user-info" id="userInfoBox">
+      <span id="userNameLabel">Name: —</span>
+      <span id="userClassLabel">Class: —</span>
+      <span id="bestScoreLabel" class="muted">Best result: —</span>
+    </div>
+  </header>
+
+  <div class="progress-bar-wrapper">
+    <div class="top-progress-labels">
+      <span>Start</span>
+      <span>Theory</span>
+      <span>Practice</span>
+      <span>Result</span>
+    </div>
+    <div class="top-progress-bar">
+      <div class="top-progress-fill" id="topProgressFill"></div>
+    </div>
+  </div>
+
+  <main>
+    <!-- START SCREEN -->
+    <section class="screen active" id="screen-start">
+      <h1>Welcome! 👋</h1>
+      <p>Let’s practice the <strong>Past Simple</strong> tense. Please enter your details to begin.</p>
+
+      <div class="card">
+        <div class="input-row">
+          <div class="field-half">
+            <label for="studentName">Full name</label>
+            <input type="text" id="studentName" placeholder="e.g. Ayan Serikuly">
+          </div>
+          <div class="field-half">
+            <label for="studentClass">Class</label>
+            <input type="text" id="studentClass" placeholder="e.g. 7A">
+          </div>
+        </div>
+        <p class="small">
+          Your best result on this device:
+          <span id="startBestScoreText" class="pill">no attempts yet</span>
+        </p>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btnStart">Start</button>
+        <button class="btn btn-secondary" id="btnGoTheory">Skip to theory</button>
+      </div>
+    </section>
+
+    <!-- THEORY SCREEN -->
+    <section class="screen" id="screen-theory">
+      <h2>1. Theory: Past Simple</h2>
+      <p class="small">
+        Use the <strong>Past Simple</strong> to talk about <strong>finished actions in the past</strong>.
+      </p>
+
+      <div class="card">
+        <h3>Form</h3>
+        <ul class="small">
+          <li><strong>Regular verbs</strong>: verb + <strong>-ed</strong> (play → played, watch → watched)</li>
+          <li><strong>Irregular verbs</strong>: special forms (go → went, have → had, see → saw)</li>
+        </ul>
+        <p class="small"><strong>Positive:</strong> subject + past form</p>
+        <p class="small">I <strong>watched</strong> a film yesterday.</p>
+        <p class="small"><strong>Negative:</strong> subject + <strong>did not (didn't)</strong> + base form</p>
+        <p class="small">They <strong>didn't play</strong> football last week.</p>
+        <p class="small"><strong>Questions:</strong> <strong>Did</strong> + subject + base form?</p>
+        <p class="small"><strong>Short answers:</strong> Yes, I did. / No, they didn't.</p>
+      </div>
+
+      <div class="card">
+        <h3>Time expressions</h3>
+        <p class="small">
+          Common words with Past Simple:
+          <br><strong>yesterday</strong>, <strong>last</strong> week / month / year,
+          <strong>ago</strong> (two days ago, a year ago),
+          in <strong>2020</strong>, on Monday.
+        </p>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" id="btnBackToStart">&larr; Back</button>
+        <button class="btn btn-primary" id="btnToPractice">Go to practice &rarr;</button>
+      </div>
+    </section>
+
+    <!-- PRACTICE SCREEN -->
+    <section class="screen" id="screen-practice">
+      <div class="tasks-progress">
+        <div>
+          <strong id="taskTitle">Task 1 of 5</strong>
+          <div class="small" id="taskSubtitle">Choose the correct past form.</div>
+        </div>
+        <div class="tasks-dots" id="tasksDots">
+          <!-- dots will be generated -->
+        </div>
+      </div>
+
+      <!-- TASK 1 -->
+      <div id="task1" class="task">
+        <div class="card">
+          <p class="small"><strong>Task 1.</strong> Choose the correct past form of the verb.</p>
+          <div class="question-block">
+            <div class="question-title">1) Yesterday I ____ football in the yard.</div>
+            <div class="small">Verb: <strong>play</strong></div>
+            <select id="t1q1">
+              <option value="">— choose —</option>
+              <option value="play">play</option>
+              <option value="played">played</option>
+              <option value="playing">playing</option>
+            </select>
+          </div>
+          <div class="question-block">
+            <div class="question-title">2) She ____ to the cinema last Saturday.</div>
+            <div class="small">Verb: <strong>go</strong></div>
+            <select id="t1q2">
+              <option value="">— choose —</option>
+              <option value="goes">goes</option>
+              <option value="went">went</option>
+              <option value="goed">goed</option>
+            </select>
+          </div>
+          <div class="question-block">
+            <div class="question-title">3) They ____ English yesterday evening.</div>
+            <div class="small">Verb: <strong>study</strong></div>
+            <select id="t1q3">
+              <option value="">— choose —</option>
+              <option value="studied">studied</option>
+              <option value="studyed">studyed</option>
+              <option value="studies">studies</option>
+            </select>
+          </div>
+        </div>
+        <div class="hint" id="hint1">
+          Remember: regular verbs usually take <strong>-ed</strong>. Irregular verbs have special forms (go → went).
+        </div>
+        <div id="feedback1" class="feedback"></div>
+        <div class="btn-row">
+          <button class="btn btn-ghost" data-hint="1">Show hint 💡</button>
+          <button class="btn btn-primary" data-check="1">Check</button>
+          <button class="btn btn-secondary" data-next="1" disabled>Next task &rarr;</button>
+        </div>
+      </div>
+
+      <!-- TASK 2 -->
+      <div id="task2" class="task" style="display:none;">
+        <div class="card">
+          <p class="small">
+            <strong>Task 2.</strong> Put the verbs in brackets into the Past Simple. Use <strong>full forms</strong> (did not) or
+            <strong>short forms</strong> (didn't) if needed.
+          </p>
+          <div class="question-block">
+            <div class="question-title">1) My friend ____ (not watch) TV yesterday.</div>
+            <input type="text" id="t2q1" placeholder="Type the full sentence">
+          </div>
+          <div class="question-block">
+            <div class="question-title">2) We ____ (have) an interesting English lesson last week.</div>
+            <input type="text" id="t2q2" placeholder="Type the full sentence">
+          </div>
+          <div class="question-block">
+            <div class="question-title">3) I ____ (visit) my grandparents two days ago.</div>
+            <input type="text" id="t2q3" placeholder="Type the full sentence">
+          </div>
+        </div>
+        <div class="hint" id="hint2">
+          Use <strong>did not / didn't + base verb</strong> for negatives. For positives, use the <strong>past form</strong> of the verb.
+        </div>
+        <div id="feedback2" class="feedback"></div>
+        <div class="btn-row">
+          <button class="btn btn-ghost" data-hint="2">Show hint 💡</button>
+          <button class="btn btn-primary" data-check="2">Check</button>
+          <button class="btn btn-secondary" data-next="2" disabled>Next task &rarr;</button>
+        </div>
+      </div>
+
+      <!-- TASK 3 -->
+      <div id="task3" class="task" style="display:none;">
+        <div class="card">
+          <p class="small">
+            <strong>Task 3.</strong> Put the words in the correct order to make a sentence in Past Simple.
+          </p>
+          <div class="question-block">
+            <div class="question-title">1) yesterday / did / homework / my / I</div>
+            <input type="text" id="t3q1" placeholder="Type the full sentence">
+          </div>
+          <div class="question-block">
+            <div class="question-title">2) last / parents / visited / my / weekend / I</div>
+            <input type="text" id="t3q2" placeholder="Type the full sentence">
+          </div>
+          <div class="question-block">
+            <div class="question-title">3) didn't / She / to school / go / on Monday</div>
+            <input type="text" id="t3q3" placeholder="Type the full sentence">
+          </div>
+        </div>
+        <div class="hint" id="hint3">
+          Remember the typical English word order: <strong>Subject + verb + object</strong>. For negatives: <strong>Subject + didn't + base verb</strong>.
+        </div>
+        <div id="feedback3" class="feedback"></div>
+        <div class="btn-row">
+          <button class="btn btn-ghost" data-hint="3">Show hint 💡</button>
+          <button class="btn btn-primary" data-check="3">Check</button>
+          <button class="btn btn-secondary" data-next="3" disabled>Next task &rarr;</button>
+        </div>
+      </div>
+
+      <!-- TASK 4 -->
+      <div id="task4" class="task" style="display:none;">
+        <div class="card">
+          <p class="small">
+            <strong>Task 4.</strong> Decide if the sentences are <strong>Correct</strong> or <strong>Incorrect</strong> in Past Simple.
+          </p>
+          <div class="question-block">
+            <div class="question-title">1) He didn't went to school yesterday.</div>
+            <select id="t4q1">
+              <option value="">— choose —</option>
+              <option value="correct">Correct</option>
+              <option value="incorrect">Incorrect</option>
+            </select>
+          </div>
+          <div class="question-block">
+            <div class="question-title">2) Did you watch the film last night?</div>
+            <select id="t4q2">
+              <option value="">— choose —</option>
+              <option value="correct">Correct</option>
+              <option value="incorrect">Incorrect</option>
+            </select>
+          </div>
+          <div class="question-block">
+            <div class="question-title">3) They didn't play football on Sunday.</div>
+            <select id="t4q3">
+              <option value="">— choose —</option>
+              <option value="correct">Correct</option>
+              <option value="incorrect">Incorrect</option>
+            </select>
+          </div>
+          <div class="question-block">
+            <div class="question-title">4) Did she studied for the test?</div>
+            <select id="t4q4">
+              <option value="">— choose —</option>
+              <option value="correct">Correct</option>
+              <option value="incorrect">Incorrect</option>
+            </select>
+          </div>
+        </div>
+        <div class="hint" id="hint4">
+          After <strong>did / didn't</strong> we use the <strong>base form</strong> of the verb (go, study, play).
+        </div>
+        <div id="feedback4" class="feedback"></div>
+        <div class="btn-row">
+          <button class="btn btn-ghost" data-hint="4">Show hint 💡</button>
+          <button class="btn btn-primary" data-check="4">Check</button>
+          <button class="btn btn-secondary" data-next="4" disabled>Next task &rarr;</button>
+        </div>
+      </div>
+
+      <!-- TASK 5 -->
+      <div id="task5" class="task" style="display:none;">
+        <div class="card">
+          <p class="small">
+            <strong>Task 5.</strong> Write <strong>3–4 sentences</strong> about what you did
+            <strong>yesterday</strong>. Use the Past Simple.
+          </p>
+          <textarea id="t5text" placeholder="Example: Yesterday I played basketball with my friends."></textarea>
+          <p class="small">
+            Check yourself:
+          </p>
+          <ul class="small">
+            <li>Did you use <strong>past forms</strong> (played, went, watched, studied, etc.)?</li>
+            <li>Did you write <strong>at least 3 sentences</strong>?</li>
+            <li>Did you use some <strong>time words</strong>? (yesterday, last night, in the morning)</li>
+          </ul>
+        </div>
+        <div class="hint" id="hint5">
+          Try to use different verbs (played, watched, went, studied, visited) and time words (yesterday, in the evening, last night).
+        </div>
+        <div id="feedback5" class="feedback"></div>
+        <div class="btn-row">
+          <button class="btn btn-ghost" data-hint="5">Show hint 💡</button>
+          <button class="btn btn-primary" data-check="5">Check</button>
+          <button class="btn btn-secondary" data-next="5" disabled>See result ✅</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section class="screen" id="screen-result">
+      <h2>Result 🎯</h2>
+      <p class="small">
+        Great job! Here is your score for the Past Simple trainer.
+      </p>
+
+      <div class="card">
+        <div id="resultBadge"></div>
+        <div class="result-score" id="resultScoreText">0 / 20 (0%)</div>
+        <p id="resultComment" class="small"></p>
+        <p class="small">
+          This score is saved on this device as your best result (for this trainer).
+        </p>
+      </div>
+
+      <div class="result-grid">
+        <div class="result-card">
+          <strong>Task 1</strong>
+          <span id="resultTask1" class="muted">—</span>
+        </div>
+        <div class="result-card">
+          <strong>Task 2</strong>
+          <span id="resultTask2" class="muted">—</span>
+        </div>
+        <div class="result-card">
+          <strong>Task 3</strong>
+          <span id="resultTask3" class="muted">—</span>
+        </div>
+        <div class="result-card">
+          <strong>Task 4</strong>
+          <span id="resultTask4" class="muted">—</span>
+        </div>
+        <div class="result-card">
+          <strong>Task 5</strong>
+          <span id="resultTask5" class="muted">—</span>
+        </div>
+      </div>
+
+      <div class="btn-row" style="margin-top: 14px;">
+        <button class="btn btn-secondary" id="btnRepeat">&larr; Try again</button>
+        <button class="btn btn-primary" id="btnBackToStartFromResult">Back to start</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  const state = {
+    currentScreen: 'start',
+    currentTask: 1,
+    totalTasks: 5,
+    score: 0,
+    maxScore: 20,
+    name: '',
+    className: '',
+    taskScores: {
+      1: 0,
+      2: 0,
+      3: 0,
+      4: 0,
+      5: 0
+    },
+    taskChecked: {
+      1: false,
+      2: false,
+      3: false,
+      4: false,
+      5: false
+    }
+  };
+
+  const tasksMaxScores = {
+    1: 3,
+    2: 3,
+    3: 3,
+    4: 4,
+    5: 7  // writing task (self-check, approximate)
+  };
+
+  function qs(sel) { return document.querySelector(sel); }
+
+  function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    qs('#screen-' + id).classList.add('active');
+    state.currentScreen = id;
+    updateTopProgress();
+  }
+
+  function updateTopProgress() {
+    const fill = qs('#topProgressFill');
+    let step = 0;
+    if (state.currentScreen === 'start') step = 0;
+    if (state.currentScreen === 'theory') step = 1;
+    if (state.currentScreen === 'practice') step = 2;
+    if (state.currentScreen === 'result') step = 3;
+    const percent = (step / 3) * 100;
+    fill.style.width = percent + '%';
+  }
+
+  function updateUserInfoBox() {
+    qs('#userNameLabel').textContent = 'Name: ' + (state.name || '—');
+    qs('#userClassLabel').textContent = 'Class: ' + (state.className || '—');
+
+    const bestData = getBestScore();
+    if (bestData) {
+      qs('#bestScoreLabel').textContent =
+        'Best result: ' + bestData.score + '% (' + (bestData.name || 'student') + ')';
+      qs('#startBestScoreText').textContent = bestData.score + '% · ' + (bestData.name || 'student');
+    } else {
+      qs('#bestScoreLabel').textContent = 'Best result: —';
+      qs('#startBestScoreText').textContent = 'no attempts yet';
+    }
+  }
+
+  function initDots() {
+    const container = qs('#tasksDots');
+    container.innerHTML = '';
+    for (let i = 1; i <= state.totalTasks; i++) {
+      const dot = document.createElement('div');
+      dot.className = 'dot';
+      dot.textContent = i;
+      dot.id = 'dot-' + i;
+      container.appendChild(dot);
+    }
+    updateDots();
+  }
+
+  function updateDots() {
+    for (let i = 1; i <= state.totalTasks; i++) {
+      const dot = qs('#dot-' + i);
+      dot.classList.remove('active', 'done');
+      if (state.taskChecked[i]) {
+        dot.classList.add('done');
+      }
+      if (i === state.currentTask) {
+        dot.classList.remove('done');
+        dot.classList.add('active');
+      }
+    }
+  }
+
+  function showTask(n) {
+    state.currentTask = n;
+    document.querySelectorAll('.task').forEach(t => t.style.display = 'none');
+    qs('#task' + n).style.display = 'block';
+    updateDots();
+    updateTaskTitle();
+  }
+
+  function updateTaskTitle() {
+    const titles = {
+      1: 'Task 1 of 5',
+      2: 'Task 2 of 5',
+      3: 'Task 3 of 5',
+      4: 'Task 4 of 5',
+      5: 'Task 5 of 5'
+    };
+    const subtitles = {
+      1: 'Choose the correct past form.',
+      2: 'Write full sentences in Past Simple.',
+      3: 'Put the words in the correct order.',
+      4: 'Correct or incorrect?',
+      5: 'Write about your yesterday.'
+    };
+    qs('#taskTitle').textContent = titles[state.currentTask];
+    qs('#taskSubtitle').textContent = subtitles[state.currentTask];
+  }
+
+  function normalizeSentence(str) {
+    return str
+      .trim()
+      .replace(/\s+/g, ' ')
+      .replace(/[.?!]+$/g, '')
+      .toLowerCase();
+  }
+
+  function checkTask1() {
+    const answers = {
+      t1q1: 'played',
+      t1q2: 'went',
+      t1q3: 'studied'
+    };
+    let correct = 0;
+    const total = 3;
+    Object.keys(answers).forEach(id => {
+      const el = qs('#' + id);
+      const val = el.value;
+      if (val === answers[id]) {
+        correct++;
+        el.style.borderColor = '#43a047';
+      } else {
+        el.style.borderColor = '#e53935';
+      }
+    });
+    const feedback = qs('#feedback1');
+    if (correct === total) {
+      feedback.textContent = 'Excellent! All answers are correct.';
+      feedback.className = 'feedback ok';
+    } else if (correct === 0) {
+      feedback.textContent = 'Check the forms again. Remember: play → played, go → went, study → studied.';
+      feedback.className = 'feedback bad';
+    } else {
+      feedback.textContent = `You have ${correct} / ${total} correct. Try to fix the mistakes.`;
+      feedback.className = 'feedback bad';
+    }
+    state.taskScores[1] = correct;
+    state.taskChecked[1] = true;
+    qs('[data-next="1"]').disabled = false;
+  }
+
+  function checkTask2() {
+    const user1 = normalizeSentence(qs('#t2q1').value);
+    const user2 = normalizeSentence(qs('#t2q2').value);
+    const user3 = normalizeSentence(qs('#t2q3').value);
+
+    const variants1 = [
+      'my friend did not watch tv yesterday',
+      "my friend didn\'t watch tv yesterday"
+    ];
+    const variants2 = [
+      'we had an interesting english lesson last week'
+    ];
+    const variants3 = [
+      'i visited my grandparents two days ago'
+    ];
+
+    let correct = 0;
+    if (variants1.includes(user1)) correct++;
+    if (variants2.includes(user2)) correct++;
+    if (variants3.includes(user3)) correct++;
+
+    [ '#t2q1', '#t2q2', '#t2q3' ].forEach((sel, idx) => {
+      const el = qs(sel);
+      const u = [user1, user2, user3][idx];
+      const sets = [variants1, variants2, variants3][idx];
+      if (sets.includes(u)) {
+        el.style.borderColor = '#43a047';
+      } else {
+        el.style.borderColor = '#e53935';
+      }
+    });
+
+    const feedback = qs('#feedback2');
+    if (correct === 3) {
+      feedback.textContent = 'Great! All three sentences are correct.';
+      feedback.className = 'feedback ok';
+    } else if (correct === 0) {
+      feedback.textContent = 'Check word order, negatives (did not / didn\'t) and past forms of the verbs.';
+      feedback.className = 'feedback bad';
+    } else {
+      feedback.textContent = `You have ${correct} / 3 correct. Check the sentences marked in red.`;
+      feedback.className = 'feedback bad';
+    }
+
+    state.taskScores[2] = correct;
+    state.taskChecked[2] = true;
+    qs('[data-next="2"]').disabled = false;
+  }
+
+  function checkTask3() {
+    const user1 = normalizeSentence(qs('#t3q1').value);
+    const user2 = normalizeSentence(qs('#t3q2').value);
+    const user3 = normalizeSentence(qs('#t3q3').value);
+
+    const v1 = [
+      'i did my homework yesterday',
+      'yesterday i did my homework'
+    ];
+    const v2 = [
+      'i visited my parents last weekend',
+      'last weekend i visited my parents'
+    ];
+    const v3 = [
+      'she didn\'t go to school on monday',
+      'she did not go to school on monday'
+    ];
+
+    let correct = 0;
+    if (v1.includes(user1)) correct++;
+    if (v2.includes(user2)) correct++;
+    if (v3.includes(user3)) correct++;
+
+    [ '#t3q1', '#t3q2', '#t3q3' ].forEach((sel, idx) => {
+      const el = qs(sel);
+      const u = [user1, user2, user3][idx];
+      const sets = [v1, v2, v3][idx];
+      if (sets.includes(u)) {
+        el.style.borderColor = '#43a047';
+      } else {
+        el.style.borderColor = '#e53935';
+      }
+    });
+
+    const feedback = qs('#feedback3');
+    if (correct === 3) {
+      feedback.textContent = 'Perfect word order!';
+      feedback.className = 'feedback ok';
+    } else if (correct === 0) {
+      feedback.textContent = 'Remember: Subject + verb + object. For negatives, use "didn\'t + base verb".';
+      feedback.className = 'feedback bad';
+    } else {
+      feedback.textContent = `You have ${correct} / 3 correct. Fix the sentences in red.`;
+      feedback.className = 'feedback bad';
+    }
+
+    state.taskScores[3] = correct;
+    state.taskChecked[3] = true;
+    qs('[data-next="3"]').disabled = false;
+  }
+
+  function checkTask4() {
+    const correctAnswers = {
+      t4q1: 'incorrect',
+      t4q2: 'correct',
+      t4q3: 'correct',
+      t4q4: 'incorrect'
+    };
+    let correct = 0;
+    Object.keys(correctAnswers).forEach(id => {
+      const el = qs('#' + id);
+      if (el.value === correctAnswers[id]) {
+        correct++;
+        el.style.borderColor = '#43a047';
+      } else {
+        el.style.borderColor = '#e53935';
+      }
+    });
+
+    const feedback = qs('#feedback4');
+    if (correct === 4) {
+      feedback.textContent = 'Well done! You understand questions and negatives in Past Simple.';
+      feedback.className = 'feedback ok';
+    } else if (correct === 0) {
+      feedback.textContent = 'Review: after did / didn\'t we use the base form of the verb.';
+      feedback.className = 'feedback bad';
+    } else {
+      feedback.textContent = `You have ${correct} / 4 correct. Correct the red ones.`;
+      feedback.className = 'feedback bad';
+    }
+
+    state.taskScores[4] = correct;
+    state.taskChecked[4] = true;
+    qs('[data-next="4"]').disabled = false;
+  }
+
+  function checkTask5() {
+    const text = qs('#t5text').value.trim();
+    const feedback = qs('#feedback5');
+
+    if (!text) {
+      feedback.textContent = 'Please write at least 3–4 sentences about your yesterday.';
+      feedback.className = 'feedback bad';
+      return;
+    }
+
+    const sentences = text
+      .split(/[.?!]/)
+      .map(s => s.trim())
+      .filter(s => s.length > 0);
+
+    let score = 0;
+
+    if (sentences.length >= 3) {
+      score += 3;
+    } else if (sentences.length >= 1) {
+      score += 1;
+    }
+
+    const lower = text.toLowerCase();
+    const pastPatterns = ['played','watched','went','studied','visited','had','saw','did','worked','walked'];
+    let usedPast = pastPatterns.some(v => lower.includes(v));
+    if (usedPast) {
+      score += 3;
+    }
+
+    const timePatterns = ['yesterday','last','ago','in the morning','in the evening','at night'];
+    let usedTime = timePatterns.some(v => lower.includes(v));
+    if (usedTime) {
+      score += 1;
+    }
+
+    if (score >= 6) {
+      feedback.textContent = 'Great! You wrote about your day using Past Simple and time expressions.';
+      feedback.className = 'feedback ok';
+    } else if (score >= 3) {
+      feedback.textContent =
+        'Not bad! Try to add more sentences and Past Simple verbs (played, went, watched, studied...).';
+      feedback.className = 'feedback bad';
+    } else {
+      feedback.textContent =
+        'Add more details and use Past Simple forms (played, went, watched, studied) and time words (yesterday, last night).';
+      feedback.className = 'feedback bad';
+    }
+
+    if (score > tasksMaxScores[5]) score = tasksMaxScores[5];
+    state.taskScores[5] = score;
+    state.taskChecked[5] = true;
+    qs('[data-next="5"]').disabled = false;
+  }
+
+  function calculateTotalScore() {
+    let totalPoints = 0;
+    for (let i = 1; i <= state.totalTasks; i++) {
+      totalPoints += state.taskScores[i] || 0;
+    }
+    state.score = totalPoints;
+  }
+
+  function showResult() {
+    calculateTotalScore();
+    const percent = Math.round((state.score / state.maxScore) * 100);
+
+    let badgeHtml = '';
+    if (percent >= 85) {
+      badgeHtml = '<span class="badge badge-success">🌟 Excellent progress!</span>';
+    } else if (percent >= 60) {
+      badgeHtml = '<span class="badge badge-warning">👍 Good, but you can do even better!</span>';
+    } else {
+      badgeHtml = '<span class="badge badge-danger">📚 Keep practicing – you will improve!</span>';
+    }
+    qs('#resultBadge').innerHTML = badgeHtml;
+
+    qs('#resultScoreText').textContent = state.score + ' / ' + state.maxScore + ' (' + percent + '%)';
+
+    let comment = '';
+    if (percent >= 85) {
+      comment = 'You use Past Simple very well. Try more writing and speaking practice!';
+    } else if (percent >= 60) {
+      comment = 'You understand Past Simple, but repeat irregular verbs and negative forms.';
+    } else {
+      comment = 'Review the theory, especially irregular verbs and questions with Did.';
+    }
+    qs('#resultComment').textContent = comment;
+
+    for (let i = 1; i <= state.totalTasks; i++) {
+      const taskScore = state.taskScores[i] || 0;
+      qs('#resultTask' + i).textContent = taskScore + ' / ' + tasksMaxScores[i];
+    }
+
+    const bestData = getBestScore();
+    const percentScore = percent;
+    if (!bestData || percentScore > bestData.score) {
+      setBestScore({
+        name: state.name || '',
+        className: state.className || '',
+        score: percentScore
+      });
+    }
+
+    updateUserInfoBox();
+    showScreen('result');
+  }
+
+  function getBestScore() {
+    try {
+      const raw = localStorage.getItem('pastSimpleTrainerBest');
+      if (!raw) return null;
+      return JSON.parse(raw);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function setBestScore(obj) {
+    try {
+      localStorage.setItem('pastSimpleTrainerBest', JSON.stringify(obj));
+    } catch (e) {
+      // ignore
+    }
+  }
+
+  function resetPractice() {
+    state.score = 0;
+    for (let i = 1; i <= state.totalTasks; i++) {
+      state.taskScores[i] = 0;
+      state.taskChecked[i] = false;
+    }
+
+    // Clear answers & styles
+    ['t1q1','t1q2','t1q3','t4q1','t4q2','t4q3','t4q4'].forEach(id => {
+      const el = qs('#' + id);
+      if (el) {
+        el.value = '';
+        el.style.borderColor = '#cfd4e7';
+      }
+    });
+
+    ['t2q1','t2q2','t2q3','t3q1','t3q2','t3q3','t5text'].forEach(id => {
+      const el = qs('#' + id);
+      if (el) {
+        el.value = '';
+        el.style.borderColor = '#cfd4e7';
+      }
+    });
+
+    for (let i = 1; i <= state.totalTasks; i++) {
+      const fb = qs('#feedback' + i);
+      if (fb) {
+        fb.textContent = '';
+        fb.className = 'feedback';
+      }
+      const hint = qs('#hint' + i);
+      if (hint) {
+        hint.classList.remove('visible');
+      }
+      const nextBtn = qs('[data-next="' + i + '"]');
+      if (nextBtn) {
+        nextBtn.disabled = true;
+      }
+    }
+
+    showTask(1);
+  }
+
+  function initEvents() {
+    qs('#btnStart').addEventListener('click', () => {
+      const name = qs('#studentName').value.trim();
+      const cls = qs('#studentClass').value.trim();
+      if (!name || !cls) {
+        alert('Please enter your full name and class.');
+        return;
+      }
+      state.name = name;
+      state.className = cls;
+      updateUserInfoBox();
+      showScreen('theory');
+    });
+
+    qs('#btnGoTheory').addEventListener('click', () => {
+      const name = qs('#studentName').value.trim();
+      const cls = qs('#studentClass').value.trim();
+      state.name = name;
+      state.className = cls;
+      updateUserInfoBox();
+      showScreen('theory');
+    });
+
+    qs('#btnBackToStart').addEventListener('click', () => {
+      showScreen('start');
+    });
+
+    qs('#btnToPractice').addEventListener('click', () => {
+      resetPractice();
+      showScreen('practice');
+    });
+
+    document.querySelectorAll('[data-hint]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const n = e.currentTarget.getAttribute('data-hint');
+        const hint = qs('#hint' + n);
+        if (hint) {
+          hint.classList.toggle('visible');
+        }
+      });
+    });
+
+    document.querySelectorAll('[data-check]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const n = parseInt(e.currentTarget.getAttribute('data-check'));
+        if (n === 1) checkTask1();
+        if (n === 2) checkTask2();
+        if (n === 3) checkTask3();
+        if (n === 4) checkTask4();
+        if (n === 5) checkTask5();
+        updateDots();
+      });
+    });
+
+    document.querySelectorAll('[data-next]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const n = parseInt(e.currentTarget.getAttribute('data-next'));
+        if (n < state.totalTasks) {
+          showTask(n + 1);
+        } else {
+          showResult();
+        }
+      });
+    });
+
+    qs('#btnRepeat').addEventListener('click', () => {
+      resetPractice();
+      showScreen('practice');
+    });
+
+    qs('#btnBackToStartFromResult').addEventListener('click', () => {
+      showScreen('start');
+    });
+  }
+
+  function init() {
+    initDots();
+    updateUserInfoBox();
+    updateTopProgress();
+    initEvents();
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
